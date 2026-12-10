@@ -1,4 +1,4 @@
-FROM alpine:3.22.4
+FROM alpine:3.25.0
 ARG UNISON_VERSION=2.54.0
 
 MAINTAINER andrea.garbato@gmail.com

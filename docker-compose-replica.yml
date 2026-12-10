@@ -87,7 +87,7 @@ services:
       - ROLE=CLIENT
       - USER=unison
       - USER_UID=1000
-      - SERVER_HOSTNAME=unicloud_replica_server
+      - REPLICA_SERVER_HOSTNAME=unicloud_replica_server
       - SERVER_PORT=22
       - SERVER_SHARE=share1
       - SHARE_IGNORE=.git*|.idea|.unison|.DS_Store
