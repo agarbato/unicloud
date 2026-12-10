@@ -187,7 +187,10 @@ def client_conf(role):
       file = render_template('clientconf.tpl.py', context)
       f.write(file)
     print("Creating unison profile")
-    share_path = get_share_path()
+    if replica_server_hostname:
+        share_path = replica_server_source
+    else:
+        share_path = get_share_path()
     context = {
         'user': user,
         'server_hostname': server_hostname,
@@ -228,10 +231,11 @@ def get_share_path():
      exit_screen("share_404")
    else:
      print(f"OK {server_share} is defined on server")
-     if server_api_hostname != server_hostname:
-        return replica_server_source
-     else:
-        return r.text
+     return r.text
+     # if server_api_hostname != server_hostname:
+     #    return replica_server_source
+     # else:
+     #    return r.text
 
 
 def server_conf():
@@ -271,8 +275,7 @@ def server_conf():
      ShellCmd(f"chown -R {user}:{user} {server_app_dir}")
      print(f"Configure nginx with {user} user..")
      ShellCmd(f"sed -i 's/user nginx;/user {user};/g' /etc/nginx/nginx.conf")
-     ShellCmd(f"sed -i 's/\/var\/log\/nginx\/access.log/\/data\/log\/access.log/g' /etc/nginx/nginx.conf")
-
+     ShellCmd(rf"sed -i 's/\/var\/log\/nginx\/access.log/\/data\/log\/access.log/g' /etc/nginx/nginx.conf")
 
 def exit_screen(status, error="None", role="None"):
     pass
